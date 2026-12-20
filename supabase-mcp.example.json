@@ -1,0 +1,35 @@
+{
+  "maxRows": 100,
+  "tables": {
+    "orders": {
+      "description": "Customer orders. One row per order.",
+      "columns": {
+        "id": "uuid, primary key",
+        "customer_id": "uuid: references customers.id",
+        "status": "text: pending, paid, shipped or cancelled",
+        "total": "numeric: order total in USD",
+        "created_at": "timestamptz"
+      },
+      "allow": ["read"]
+    },
+    "products": {
+      "description": "Product catalog",
+      "columns": {
+        "id": "bigint, primary key",
+        "name": "text",
+        "price": "numeric",
+        "stock": "integer"
+      },
+      "allow": ["read"]
+    },
+    "support_notes": {
+      "description": "Internal notes the AI can add to an order",
+      "columns": {
+        "id": "bigint, primary key",
+        "order_id": "uuid",
+        "body": "text"
+      },
+      "allow": ["read", "insert"]
+    }
+  }
+}

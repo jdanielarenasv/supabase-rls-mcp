@@ -1,0 +1,48 @@
+{
+  "name": "supabase-rls-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude and other AI agents query your Supabase data as a real user, so Row Level Security decides what the AI can see.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/cli.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "supabase",
+    "rls",
+    "claude",
+    "ai-agents",
+    "postgres"
+  ],
+  "author": "Daniel Arenas (https://jdanielarenasv.github.io)",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@supabase/supabase-js": "^2.120.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "type": "module",
+  "bin": {
+    "supabase-rls-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jdanielarenasv/supabase-rls-mcp"
+  }
+}
